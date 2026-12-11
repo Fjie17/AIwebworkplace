@@ -1,0 +1,10 @@
+[Unit]
+Description=Send daily test push notification
+
+[Service]
+Type=oneshot
+User=pwatest
+Group=pwatest
+WorkingDirectory=/opt/pwa-push-test
+EnvironmentFile=/opt/pwa-push-test/.env
+ExecStart=/opt/pwa-push-test/.venv/bin/python send_daily.py

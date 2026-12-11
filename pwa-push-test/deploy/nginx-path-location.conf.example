@@ -1,0 +1,14 @@
+# Add these two locations INSIDE the existing server block for 121.40.145.1.
+# Do not put this file directly in /www/server/panel/vhost/nginx/*.conf:
+# that glob is included at the http level, where location is invalid.
+location = /pwa-test {
+    return 301 /pwa-test/;
+}
+
+location ^~ /pwa-test/ {
+    proxy_pass http://127.0.0.1:8766/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}

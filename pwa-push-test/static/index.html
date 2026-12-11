@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111b35" />
+    <meta name="description" content="测试一加手机上的 PWA 安装、推送通知和帖子跳转。" />
+    <link rel="manifest" href="/pwa-test/manifest.webmanifest" />
+    <link rel="icon" href="/pwa-test/static/icon-192.png" type="image/png" />
+    <link rel="stylesheet" href="/pwa-test/static/styles.css" />
+    <title>晚报推送测试</title>
+    <script src="/pwa-test/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="/pwa-test/" aria-label="晚报测试首页">
+          <img src="/pwa-test/static/icon-192.png" width="42" height="42" alt="" />
+          <span>晚报测试</span>
+        </a>
+        <span class="edition">PWA 体验版</span>
+      </header>
+
+      <main>
+        <section id="homeView" class="home-view">
+          <div class="hero">
+            <p class="eyebrow">一加手机 · Chrome</p>
+            <h1>把晚报送到通知栏</h1>
+            <p class="intro">先用这篇测试帖子验证：添加到桌面、接收通知、点击直达详情。</p>
+          </div>
+
+          <section class="card" aria-labelledby="setupTitle">
+            <div class="card-heading">
+              <span class="step-number">1</span>
+              <h2 id="setupTitle">开启通知</h2>
+            </div>
+            <p>先用 Chrome 打开本站。添加到桌面后，再点击下方按钮并允许通知。</p>
+            <label class="code-label" for="accessCode">测试口令</label>
+            <input id="accessCode" type="password" autocomplete="off" placeholder="输入部署时设置的口令" />
+            <div class="button-row">
+              <button id="installButton" type="button" class="secondary" hidden>添加到桌面</button>
+              <button id="subscribeButton" type="button" class="primary">开启通知</button>
+            </div>
+            <p id="installHint" class="hint">若没有安装按钮：点 Chrome 右上角 ⋮ →「添加到主屏幕」或「安装应用」。</p>
+          </section>
+
+          <section class="card" aria-labelledby="testTitle">
+            <div class="card-heading">
+              <span class="step-number">2</span>
+              <h2 id="testTitle">发一条测试消息</h2>
+            </div>
+            <p>点击后，服务器会向这台手机发送通知。收到后点通知，检查能否进入帖子。</p>
+            <button id="testButton" type="button" class="primary" disabled>发送测试通知</button>
+            <p class="hint">两次测试至少间隔 30 秒。页面显示“已发送”只代表推送通道已接收，还需在手机上确认是否收到。</p>
+          </section>
+
+          <section class="card status-card" aria-labelledby="statusTitle">
+            <div class="card-heading">
+              <span class="step-number">3</span>
+              <h2 id="statusTitle">当前状态</h2>
+            </div>
+            <dl class="status-list">
+              <div><dt>安全连接</dt><dd id="secureStatus">检查中</dd></div>
+              <div><dt>浏览器推送</dt><dd id="supportStatus">检查中</dd></div>
+              <div><dt>通知权限</dt><dd id="permissionStatus">检查中</dd></div>
+              <div><dt>设备订阅</dt><dd id="subscriptionStatus">检查中</dd></div>
+            </dl>
+            <p id="feedback" class="feedback" role="status" aria-live="polite">正在检查浏览器功能…</p>
+          </section>
+
+          <a class="post-preview" href="/pwa-test/post/demo">
+            <span class="eyebrow">测试帖子</span>
+            <strong>这是一篇可从通知直达的晚报</strong>
+            <span>打开详情 →</span>
+          </a>
+        </section>
+
+        <article id="postView" class="post-view" hidden>
+          <a class="back-link" href="/pwa-test/">← 返回测试首页</a>
+          <p class="eyebrow">晚报 · 测试帖子</p>
+          <h1>这是一篇可从通知直达的晚报</h1>
+          <p class="post-lead">如果你是点手机通知来到这里，说明“通知 → 帖子详情”的跳转已经成功。</p>
+          <div class="post-body">
+            <p>这篇文章只用于检查 PWA 体验。正式版本可以替换成每天不同的帖子，并在通知中展示当天的标题与摘要。</p>
+            <p>下一步请锁屏等待通知，再点开它，确认 Chrome 能在当前网络和系统省电设置下正常工作。</p>
+          </div>
+        </article>
+      </main>
+      <footer>晚报推送测试 · 数据仅保存在你的云服务器上</footer>
+    </div>
+  </body>
+</html>

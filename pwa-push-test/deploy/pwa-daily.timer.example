@@ -1,0 +1,10 @@
+[Unit]
+Description=Send a test digest daily at 20:30 China time
+
+[Timer]
+OnCalendar=*-*-* 20:30:00 Asia/Shanghai
+Persistent=true
+Unit=pwa-daily.service
+
+[Install]
+WantedBy=timers.target

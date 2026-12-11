@@ -1,0 +1,17 @@
+[Unit]
+Description=Daily push PWA test
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pwatest
+Group=pwatest
+WorkingDirectory=/opt/pwa-push-test
+EnvironmentFile=/opt/pwa-push-test/.env
+ExecStart=/opt/pwa-push-test/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8766
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
