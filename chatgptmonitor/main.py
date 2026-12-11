@@ -23,8 +23,8 @@ _task: asyncio.Task | None = None
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     global _task
-    # First probe immediately so UI is not empty
-    await monitor.run_once()
+    # Start listening immediately; first probe runs in the background loop
+    # so a slow/hung proxy cannot block port bind or HTTP responses.
     _task = asyncio.create_task(monitor.loop())
     yield
     monitor.stop()
