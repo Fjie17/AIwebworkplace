@@ -1,0 +1,122 @@
+{
+  "site": {
+    "name": "情景知识库",
+    "intro": "从一两个案例理解一个知识点，再用复杂情境把知识连起来。",
+    "timezone": "Asia/Shanghai"
+  },
+  "reports": [
+    {
+      "id": "morning-demo",
+      "kind": "morning",
+      "title": "早报示例：从身边的公共议题开始",
+      "date": "演示内容",
+      "summary": "正式早报将放当天的事实、可靠来源、背景与一个观察问题。",
+      "demo": true,
+      "sections": [
+        {"heading": "今天关注什么", "body": "这里是版式示例，没有引用当天的真实新闻。正式发布时，会先说明发生了什么、何时发生，以及消息来自哪里。"},
+        {"heading": "带着问题阅读", "body": "当一项便利服务影响到没有使用它的人时，该怎样衡量收益和成本？你可以在下面的情景案例中探索。"}
+      ],
+      "related_cases": ["shared-bikes"],
+      "related_concepts": ["externality"],
+      "sources": [],
+      "audio_url": null
+    },
+    {
+      "id": "evening-demo",
+      "kind": "evening",
+      "title": "晚报示例：把事件放进知识体系",
+      "date": "演示内容",
+      "summary": "正式晚报将核对进展，展示不同角度，并连接已有知识。",
+      "demo": true,
+      "sections": [
+        {"heading": "事实与解释", "body": "这一栏会先列已核实的事实，再单独呈现不同解释。若报道仍有不确定之处，也会明确写出。"},
+        {"heading": "知识连接", "body": "可以用外部性理解为什么一方获得便利时，另一方可能承担成本；再进一步讨论有哪些治理办法。"}
+      ],
+      "related_cases": ["shared-bikes", "night-market"],
+      "related_concepts": ["externality"],
+      "sources": [],
+      "audio_url": null
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "externality",
+      "title": "外部性",
+      "plain": "一个人的行为给其他人带来影响，而这种影响没有完全算进他的决定里。",
+      "detail": "例如骑车人享受方便，但乱停放可能让行人绕路。先识别谁获得好处、谁承担成本，再讨论规则与解决办法。",
+      "case_ids": ["shared-bikes", "night-market", "tourism-district"]
+    },
+    {
+      "slug": "public-space",
+      "title": "公共空间治理",
+      "plain": "多人共享的地方，需要考虑不同使用者的需要，并制定可执行的规则。",
+      "detail": "规则要兼顾使用便利、管理成本和公平性。",
+      "case_ids": ["tourism-district"]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "shared-bikes",
+      "level": "入门案例 1",
+      "title": "小区门口的共享单车",
+      "summary": "同一排单车，为什么有人觉得方便，有人觉得寸步难行？",
+      "fictional": true,
+      "concept_ids": ["externality"],
+      "story": [
+        "早高峰，小林在小区门口扫码骑车，五分钟就到了地铁站。她觉得这项服务省下了不少时间。",
+        "同一时间，推着婴儿车的阿岚发现人行道被车挡住，只能绕到机动车道边。两个人看到的是同一个车位，却有完全不同的感受。"
+      ],
+      "perspectives": [
+        {"role": "使用者", "question": "如果你是小林", "view": "你希望车辆离出入口近一些，也愿意按规则停放，只是停车区并不明显。"},
+        {"role": "行人", "question": "如果你是阿岚", "view": "你并没有使用单车，却承担了绕路和安全风险。"},
+        {"role": "管理者", "question": "如果你负责管理", "view": "你需要考虑停车位置、划线成本、巡查频率，以及哪些规则真正能执行。"}
+      ],
+      "analysis": "便利属于使用者，部分代价却可能落到其他行人身上。这是理解外部性的一个入口。",
+      "reflection": "如果只能先做一项改动，你会先补停车区、增加巡查，还是调整车辆数量？为什么？",
+      "sources": [],
+      "audio_url": null
+    },
+    {
+      "slug": "night-market",
+      "level": "入门案例 2",
+      "title": "夜市开到几点",
+      "summary": "换一个场景，看看能否认出同一个知识点。",
+      "fictional": true,
+      "concept_ids": ["externality"],
+      "story": [
+        "一家夜市让附近商户多了收入，也让不少居民多了吃饭和社交的选择。",
+        "但夜间的音乐与收摊声传到楼上，第二天要早起的住户睡得很浅。"
+      ],
+      "perspectives": [
+        {"role": "商户", "question": "如果你经营摊位", "view": "你希望营业到客人最多的时候，缩短时间会影响收入。"},
+        {"role": "住户", "question": "如果你住在楼上", "view": "你没有参与经营，却受到了噪声影响。"},
+        {"role": "管理者", "question": "如果你制定规则", "view": "你要评估经营时间、隔音、场地和执行成本。"}
+      ],
+      "analysis": "与共享单车案例一样，先找出受益者和承担成本的人，再讨论怎样减少负面影响。",
+      "reflection": "这两个案例中，哪些部分相似，哪些部分不能照搬？",
+      "sources": [],
+      "audio_url": null
+    },
+    {
+      "slug": "tourism-district",
+      "level": "综合案例",
+      "title": "旅游街区的一天",
+      "summary": "把交通、夜间经营和公共空间放进同一个情境。",
+      "fictional": true,
+      "concept_ids": ["externality", "public-space"],
+      "story": [
+        "一座旅游城市计划延长夜间经营时间。商户欢迎新客流，游客期待更方便的交通，附近居民担心噪声，公交部门则要估算延时运营的成本。",
+        "讨论会上，每个人说的都是真实的需求，但一条简单的规则很难同时满足所有人。"
+      ],
+      "perspectives": [
+        {"role": "商户", "question": "如果你经营店铺", "view": "你需要人流和便利的交通，但也希望规则对所有商户公平。"},
+        {"role": "居民", "question": "如果你住在附近", "view": "你希望街区有活力，同时需要安静和通行空间。"},
+        {"role": "管理者", "question": "如果你协调各方", "view": "你要同时处理时间、路线、停车、噪声和执行成本。"}
+      ],
+      "analysis": "这个案例同时涉及外部性和公共空间治理。先逐项识别影响，再比较不同方案的收益、成本与执行难度。",
+      "reflection": "如果只能分两步推进，你会先解决哪两个问题？还需要搜集什么信息？",
+      "sources": [],
+      "audio_url": null
+    }
+  ]
+}
